@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 const GrandmaWalkerEnvelopes = () => {
   const [showStory, setShowStory] = useState(true);
@@ -45,12 +45,6 @@ const GrandmaWalkerEnvelopes = () => {
     remaining:      { 1000: '', 100: '', 10: '', 1: '' },
   });
 
-  // l4RowChecked: which rows have been checked
-  const emptyL4Checked = () => ({
-    traded: false, totalAvailable: false, bpe: false,
-    distributed: false, remaining: false
-  });
-
   // l4RowCorrect: null = unchecked, true = correct, false = wrong
   const emptyL4Correct = () => ({
     traded: null, totalAvailable: null, bpe: null,
@@ -68,8 +62,6 @@ const GrandmaWalkerEnvelopes = () => {
   // ─── Demo mode state ──────────────────────────────────────────────────────
   const [demoActive, setDemoActive] = useState(false);
   const [demoStepIndex, setDemoStepIndex] = useState(0);
-  const [demoPaused, setDemoPaused] = useState(true);
-  const [demoExampleNum, setDemoExampleNum] = useState(1);
   const [demoSteps, setDemoSteps] = useState([]);
   const [showDemoChooser, setShowDemoChooser] = useState(false);
 
@@ -730,10 +722,7 @@ const GrandmaWalkerEnvelopes = () => {
     const steps = buildDemoSteps(level, exNum);
     setDemoSteps(steps);
     setDemoStepIndex(0);
-    setDemoExampleNum(exNum);
-    setDemoPaused(true);
     setDemoActive(true);
-    // Run first step's action immediately
     if (steps.length > 0) steps[0].action();
   };
 
